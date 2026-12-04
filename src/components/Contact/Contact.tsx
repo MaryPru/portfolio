@@ -3,6 +3,7 @@ import { ContactWrapper } from './Contact.styled';
 import { useScrollReveal } from '@hooks/useScrollReveal';
 import { useLanguage } from '@hooks/useLanguage';
 import { t } from '../../translations';
+import Icon from '../Icon/Icon';
 
 const Contact: React.FC = () => {
   const headRef = useScrollReveal();
@@ -28,12 +29,12 @@ const Contact: React.FC = () => {
               target={link.href.startsWith('http') ? '_blank' : undefined}
               rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
             >
-              <span className="link-icon">{link.icon}</span>
+              <span className="link-icon"><Icon name={link.icon} /></span>
               <div className="link-info">
                 <div className="link-label">{link.label}</div>
                 <div className="link-value">{link.value}</div>
               </div>
-              <span className="link-arrow">→</span>
+              <span className="link-arrow"><Icon name="arrowRight" /></span>
             </a>
           ))}
         </div>

@@ -18,6 +18,10 @@ export const NavWrapper = styled.header<{ $scrolled: boolean }>`
     margin: 0 auto;
     padding: 0 2rem;
     height: 64px;
+
+    @media (max-width: 480px) {
+      padding: 0 1.25rem;
+    }
     display: flex;
     align-items: center;
     gap: 2rem;

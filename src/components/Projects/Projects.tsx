@@ -3,6 +3,7 @@ import { ProjectsWrapper } from './Projects.styled';
 import { useScrollReveal } from '@hooks/useScrollReveal';
 import { useLanguage } from '@hooks/useLanguage';
 import { t } from '../../translations';
+import Icon from '../Icon/Icon';
 
 const Projects: React.FC = () => {
   const headRef = useScrollReveal();
@@ -54,7 +55,7 @@ const Projects: React.FC = () => {
               <h3 className="title">
                 {p.href ? (
                   <a href={p.href} target="_blank" rel="noopener noreferrer" aria-label={`${tr.open}: ${p.title}`}>
-                    {p.title} <span className="arrow">↗</span>
+                    {p.title} <Icon name="arrowUpRight" className="arrow" />
                   </a>
                 ) : (
                   p.title

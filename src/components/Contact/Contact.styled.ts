@@ -3,6 +3,11 @@ import styled from 'styled-components';
 export const ContactWrapper = styled.section`
   padding: 7rem 2rem 5rem;
 
+  @media (max-width: 480px) {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
   .container {
     max-width: 720px;
     margin: 0 auto;
@@ -31,6 +36,12 @@ export const ContactWrapper = styled.section`
 
   .s-title {
     font-size: clamp(2rem, 4vw, 3rem);
+    overflow-wrap: break-word;
+
+    @media (max-width: 480px) {
+      font-size: 1.6rem;
+    }
+
     font-weight: 800;
     color: ${({ theme }) => theme.text};
     letter-spacing: -0.02em;
@@ -61,6 +72,11 @@ export const ContactWrapper = styled.section`
     align-items: center;
     gap: 1.25rem;
     padding: 1.25rem 1.5rem;
+
+    @media (max-width: 480px) {
+      gap: 0.85rem;
+      padding: 1rem;
+    }
     background: ${({ theme }) => theme.card};
     border: 1px solid ${({ theme }) => theme.border};
     border-radius: 10px;
@@ -93,6 +109,7 @@ export const ContactWrapper = styled.section`
 
   .link-info {
     flex: 1;
+    min-width: 0;
   }
 
   .link-label {
@@ -108,6 +125,15 @@ export const ContactWrapper = styled.section`
     font-size: 1rem;
     font-weight: 600;
     color: ${({ theme }) => theme.text};
+    overflow-wrap: anywhere;
+
+    @media (max-width: 480px) {
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 380px) {
+      font-size: 0.85rem;
+    }
   }
 
   .link-arrow {
@@ -115,5 +141,9 @@ export const ContactWrapper = styled.section`
     color: ${({ theme }) => theme.textMuted};
     transition: color 0.25s, transform 0.25s;
     margin-left: auto;
+
+    @media (max-width: 380px) {
+      display: none;
+    }
   }
 `;

@@ -18,12 +18,19 @@ const LOOK = [
 
 /* Share of the half-width where side objects sit: the rest of the shape goes off-screen. */
 const SIDE_OFFSET = 0.72;
+const SIDE_OFFSET_NARROW = 0.95;
+
+/* Sizes in LOOK are tuned for landscape screens (object size follows the viewport
+   height). On portrait phones shrink it so the shape keeps to the screen width. */
+const PORTRAIT_FIT_ASPECT = 0.9;
+const fitScale = () => Math.min(1, window.innerWidth / window.innerHeight / PORTRAIT_FIT_ASPECT);
+const isNarrow = () => window.innerWidth / window.innerHeight < 1;
 
 const Canvas = styled.canvas`
   position: fixed;
   inset: 0;
-  width: 100vw;
-  height: 100vh;
+  width: 100%;
+  height: 100%;
   z-index: 0;
   pointer-events: none;
   opacity: 0;
@@ -59,7 +66,7 @@ const anchor = (i: number): [number, number] => {
     }
     return [halfW * 0.45, look.y];
   }
-  return [look.side * halfW * SIDE_OFFSET, look.y];
+  return [look.side * halfW * (isNarrow() ? SIDE_OFFSET_NARROW : SIDE_OFFSET), look.y];
 };
 
 const WebGLBackground: React.FC = () => {
@@ -107,7 +114,7 @@ const WebGLBackground: React.FC = () => {
         mode: idx + e,
         objX: lerp(ax, bx, e),
         objY: lerp(ay, by, e),
-        objScale: lerp(a.scale, b.scale, e),
+        objScale: lerp(a.scale, b.scale, e) * fitScale(),
         objAlpha: lerp(a.alpha, b.alpha, e),
         pullStrength: lerp(a.pull, b.pull, e),
       };

@@ -30,6 +30,10 @@ export const HeroWrapper = styled.section`
   overflow: hidden;
   padding: 0 2rem;
 
+  @media (max-width: 480px) {
+    padding: 0 1.25rem;
+  }
+
   .bg-orbs {
     position: absolute;
     inset: 0;

@@ -2,6 +2,11 @@ import styled from 'styled-components';
 
 export const SkillsWrapper = styled.section`
   padding: 7rem 2rem;
+
+  @media (max-width: 480px) {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
   background: ${({ theme }) => theme.bg2};
 
   .container {
@@ -32,6 +37,12 @@ export const SkillsWrapper = styled.section`
 
   .s-title {
     font-size: clamp(2rem, 4vw, 3rem);
+    overflow-wrap: break-word;
+
+    @media (max-width: 480px) {
+      font-size: 1.6rem;
+    }
+
     font-weight: 800;
     color: ${({ theme }) => theme.text};
     letter-spacing: -0.02em;
@@ -45,11 +56,12 @@ export const SkillsWrapper = styled.section`
 
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
     gap: 1.5rem;
   }
 
   .sg {
+    min-width: 0;
     background: ${({ theme }) => theme.card};
     border: 1px solid ${({ theme }) => theme.border};
     border-radius: 12px;

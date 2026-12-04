@@ -3,6 +3,11 @@ import styled from 'styled-components';
 export const AboutWrapper = styled.section`
   padding: 7rem 2rem;
 
+  @media (max-width: 480px) {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
   .container {
     max-width: 1100px;
     margin: 0 auto;
@@ -30,6 +35,12 @@ export const AboutWrapper = styled.section`
 
   .s-title {
     font-size: clamp(2rem, 4vw, 3rem);
+    overflow-wrap: break-word;
+
+    @media (max-width: 480px) {
+      font-size: 1.6rem;
+    }
+
     font-weight: 800;
     color: ${({ theme }) => theme.text};
     letter-spacing: -0.02em;
@@ -88,6 +99,14 @@ export const AboutWrapper = styled.section`
     font-size: 0.875rem;
     line-height: 1.9;
     width: 100%;
+    overflow-x: auto;
+
+    @media (max-width: 480px) {
+      padding: 1.25rem 1rem;
+      font-size: 0.8rem;
+
+      .ml { padding-left: 1rem; }
+    }
 
     .cb-line {
       display: block;
@@ -108,6 +127,11 @@ export const AboutWrapper = styled.section`
     gap: 3rem;
     flex-wrap: wrap;
     padding: 2.5rem 3rem;
+
+    @media (max-width: 480px) {
+      gap: 1.75rem 2rem;
+      padding: 1.75rem 1.5rem;
+    }
     background: ${({ theme }) => theme.card};
     border: 1px solid ${({ theme }) => theme.border};
     border-radius: 12px;

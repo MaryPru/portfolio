@@ -3,6 +3,11 @@ import styled from 'styled-components';
 export const ExperienceWrapper = styled.section`
   padding: 7rem 2rem;
 
+  @media (max-width: 480px) {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
   .container {
     max-width: 900px;
     margin: 0 auto;
@@ -30,6 +35,12 @@ export const ExperienceWrapper = styled.section`
 
   .s-title {
     font-size: clamp(2rem, 4vw, 3rem);
+    overflow-wrap: break-word;
+
+    @media (max-width: 480px) {
+      font-size: 1.6rem;
+    }
+
     font-weight: 800;
     color: ${({ theme }) => theme.text};
     letter-spacing: -0.02em;
@@ -45,6 +56,10 @@ export const ExperienceWrapper = styled.section`
     position: relative;
     padding-left: 2rem;
 
+    @media (max-width: 480px) {
+      padding-left: 1rem;
+    }
+
     &::before {
       content: '';
       position: absolute;
@@ -59,6 +74,10 @@ export const ExperienceWrapper = styled.section`
   .ti {
     position: relative;
     padding-left: 2.5rem;
+
+    @media (max-width: 480px) {
+      padding-left: 1.25rem;
+    }
     padding-bottom: 3rem;
     opacity: 0;
     transform: translateX(-16px);
@@ -77,6 +96,10 @@ export const ExperienceWrapper = styled.section`
   .dot {
     position: absolute;
     left: -2.125rem;
+
+    @media (max-width: 480px) {
+      left: -1.3rem;
+    }
     top: 6px;
     width: 10px;
     height: 10px;
@@ -97,6 +120,11 @@ export const ExperienceWrapper = styled.section`
     border: 1px solid ${({ theme }) => theme.border};
     border-radius: 10px;
     padding: 1.5rem;
+    overflow-wrap: anywhere;
+
+    @media (max-width: 480px) {
+      padding: 1.25rem 1rem;
+    }
     transition: border-color 0.3s;
 
     &:hover {
@@ -124,6 +152,10 @@ export const ExperienceWrapper = styled.section`
     font-size: 0.8rem;
     color: ${({ theme }) => theme.amber};
     white-space: nowrap;
+
+    @media (max-width: 600px) {
+      white-space: normal;
+    }
   }
 
   .company {
@@ -172,6 +204,9 @@ export const ExperienceWrapper = styled.section`
   }
 
   .link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.8rem;
     color: ${({ theme }) => theme.rose};
@@ -187,6 +222,10 @@ export const ExperienceWrapper = styled.section`
   .education {
     margin-top: 3.5rem;
     padding-left: 2rem;
+
+    @media (max-width: 480px) {
+      padding-left: 0;
+    }
   }
 
   .edu-title {

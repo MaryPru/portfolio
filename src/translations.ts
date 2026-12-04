@@ -1,3 +1,4 @@
+import type { IconName } from './components/Icon/Icon';
 import { YEARS_OF_EXPERIENCE } from './career';
 
 export interface ProjectLink {
@@ -52,7 +53,7 @@ interface Dict {
     label: string;
     title: string;
     sub: string;
-    links: { icon: string; label: string; value: string; href: string }[];
+    links: { icon: IconName; label: string; value: string; href: string }[];
   };
   footer: { copy: string };
 }
@@ -100,13 +101,13 @@ const TECH = {
   tinder: ['Vue 3', 'TypeScript', 'GSAP', 'Pinia', 'Socket.IO', 'Laravel Reverb', 'PWA'],
 };
 
-const CONTACT_LINKS = (phone: string) => [
-  { icon: '✉', label: 'Email', value: 'prudyusmarina@gmail.com', href: 'mailto:prudyusmarina@gmail.com' },
-  { icon: '✈', label: 'Telegram', value: '@marypru', href: 'https://t.me/marypru' },
-  { icon: '☎', label: phone, value: '+373 77 723 432', href: 'tel:+37377723432' },
-  { icon: '☎', label: `${phone} 2`, value: '+373 60 308 023', href: 'tel:+37360308023' },
-  { icon: '◈', label: 'LinkedIn', value: 'marinaprudyus', href: 'https://www.linkedin.com/in/marinaprudyus-3629b72a0' },
-  { icon: '</>', label: 'GitHub', value: 'MaryPru', href: 'https://github.com/MaryPru' },
+const CONTACT_LINKS = (phone: string): { icon: IconName; label: string; value: string; href: string }[] => [
+  { icon: 'mail', label: 'Email', value: 'prudyusmarina@gmail.com', href: 'mailto:prudyusmarina@gmail.com' },
+  { icon: 'send', label: 'Telegram', value: '@marypru', href: 'https://t.me/marypru' },
+  { icon: 'phone', label: phone, value: '+373 77 723 432', href: 'tel:+37377723432' },
+  { icon: 'phone', label: `${phone} 2`, value: '+373 60 308 023', href: 'tel:+37360308023' },
+  { icon: 'linkedin', label: 'LinkedIn', value: 'marinaprudyus', href: 'https://www.linkedin.com/in/marinaprudyus-3629b72a0' },
+  { icon: 'github', label: 'GitHub', value: 'MaryPru', href: 'https://github.com/MaryPru' },
 ];
 
 const en: Dict = {

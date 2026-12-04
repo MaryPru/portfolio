@@ -3,6 +3,7 @@ import { ExperienceWrapper } from './Experience.styled';
 import { useScrollReveal } from '@hooks/useScrollReveal';
 import { useLanguage } from '@hooks/useLanguage';
 import { t } from '../../translations';
+import Icon from '../Icon/Icon';
 
 const Experience: React.FC = () => {
   const headRef = useScrollReveal();
@@ -72,7 +73,7 @@ const Experience: React.FC = () => {
                   <div className="links">
                     {job.links.map((link) => (
                       <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" className="link">
-                        ↗ {link.label}
+                        <Icon name="arrowUpRight" className="link-icon" /> {link.label}
                       </a>
                     ))}
                   </div>

@@ -3,18 +3,20 @@ import { FRAGMENT_SHADER, VERTEX_SHADER } from './shaders';
 /* ---------- When to run ---------- */
 export const MIN_CPU_CORES = 4;
 export const MIN_DEVICE_MEMORY_GB = 4;
-export const MOBILE_MAX_WIDTH = 900; // px; narrower → background only
+export const MOBILE_MAX_WIDTH = 900; // px; narrower → lower render scale
 export const MAX_PIXEL_RATIO = 2;
 export const RENDER_SCALE = 0.75; // share of DPR (quality ↔ speed)
 export const MOBILE_RENDER_SCALE = 0.5;
 /* Adaptive quality: if the median frame is slower than TARGET_FPS, the render
    resolution drops step by step down to MIN_RENDER_SCALE. */
 export const MIN_RENDER_SCALE = 0.4;
+/* Still slow at MIN_RENDER_SCALE for this many samples in a row → drop the object, keep the background. */
+const SLOW_SAMPLES_TO_DROP_OBJECT = 3;
 export const TARGET_FPS = 50;
 const FRAME_SAMPLE = 30;
 
 export interface Capabilities {
-  /** Raymarched object on top of the background (desktop-class devices only). */
+  /** Raymarched object on top of the background (off on weak devices). */
   object: boolean;
   /** Upper bound for the render scale (share of CSS pixels). */
   maxScale: number;
@@ -38,8 +40,9 @@ export function detectCapabilities(): Capabilities | null {
     (nav.hardwareConcurrency !== undefined && nav.hardwareConcurrency < MIN_CPU_CORES) ||
     (nav.deviceMemory !== undefined && nav.deviceMemory < MIN_DEVICE_MEMORY_GB);
 
-  if (mobile || weak) return { object: false, maxScale: dpr * MOBILE_RENDER_SCALE };
-  return { object: true, maxScale: dpr * RENDER_SCALE };
+  // Phones get the object too, at a lower resolution; if the frame rate still
+  // cannot keep up, the scene drops the object at runtime (see adaptQuality).
+  return { object: !weak, maxScale: dpr * (mobile ? MOBILE_RENDER_SCALE : RENDER_SCALE) };
 }
 
 /* ---------- Scene ---------- */
@@ -143,6 +146,8 @@ export function createMorphScene(canvas: HTMLCanvasElement, opts: Options): Morp
   let last = performance.now();
   const start = last;
   const frameTimes: number[] = [];
+  let objectOn = opts.object;
+  let slowAtMin = 0;
 
   const resize = () => {
     const w = Math.max(1, Math.round(window.innerWidth * scale));
@@ -161,9 +166,13 @@ export function createMorphScene(canvas: HTMLCanvasElement, opts: Options): Morp
     if (frameTimes.length < FRAME_SAMPLE) return;
     const median = [...frameTimes].sort((a, b) => a - b)[FRAME_SAMPLE >> 1];
     frameTimes.length = 0;
-    if (median > 1000 / TARGET_FPS && scale > MIN_RENDER_SCALE) {
+    const slow = median > 1000 / TARGET_FPS;
+    if (slow && scale > MIN_RENDER_SCALE) {
       scale = Math.max(MIN_RENDER_SCALE, scale - 0.1);
       resize();
+    } else if (slow && objectOn) {
+      slowAtMin += 1;
+      if (slowAtMin >= SLOW_SAMPLES_TO_DROP_OBJECT) objectOn = false;
     } else if (median < 1000 / 75 && scale < opts.maxScale) {
       scale = Math.min(opts.maxScale, scale + 0.05);
       resize();
@@ -209,7 +218,7 @@ export function createMorphScene(canvas: HTMLCanvasElement, opts: Options): Morp
     gl.uniform3f(u.uPull, px, py, 0.45);
     gl.uniform1f(u.uPullStrength, cur.pullStrength * near);
     gl.uniform3f(u.uClick, click.x, click.y, time - click.t);
-    gl.uniform1f(u.uObjectOn, opts.object ? 1 : 0);
+    gl.uniform1f(u.uObjectOn, objectOn ? 1 : 0);
     gl.uniform1f(u.uScroll, scroll);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
 
