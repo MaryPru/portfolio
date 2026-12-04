@@ -158,7 +158,7 @@ float map(vec3 p) {
   if (f > 0.001) d = mix(d, shapeAt(min(i0 + 1.0, 5.0), l), f);
 
   if (uPullStrength > 0.01) {
-    d = smin(d, length(p - uPull) - 0.22 * uPullStrength, 0.55 * uPullStrength);
+    d = smin(d, length(p - uPull) - 0.38 * uPullStrength, 0.8 * uPullStrength);
   }
   return d;
 }

@@ -192,10 +192,11 @@ export function createMorphScene(canvas: HTMLCanvasElement, opts: Options): Morp
     let px = (pointer.sx - cur.objX) / (0.4 * cur.objScale);
     let py = (pointer.sy - cur.objY) / (0.4 * cur.objScale);
     const len = Math.hypot(px, py);
-    const maxLen = 1.35;
+    // keep the pull inside the merge zone, so it bulges the surface instead of
+    // pinching off a separate droplet; it fades as the cursor moves away
+    const maxLen = 0.9;
     if (len > maxLen) { px *= maxLen / len; py *= maxLen / len; }
-    // the pull fades when the cursor is far from the object
-    const near = Math.exp(-Math.max(0, len - 1.2) * 0.8);
+    const near = Math.exp(-Math.max(0, len - 1.05) * 1.6);
 
     resize();
     gl.uniform2f(u.uRes, width, height);
