@@ -31,7 +31,7 @@ const Hero: React.FC = () => {
           <div className="actions">
             <a href="#projects" className="btn-primary">{tr.cta}</a>
             <a
-              href={lang === 'ru' ? '/CV_Marina_Prudyus_RU.pdf' : '/CV_Marina_Prudyus.pdf'}
+              href={`${import.meta.env.BASE_URL}${lang === 'ru' ? 'CV_Marina_Prudyus_RU.pdf' : 'CV_Marina_Prudyus.pdf'}`}
               download
               className="btn-download"
             >
@@ -42,7 +42,7 @@ const Hero: React.FC = () => {
 
         <div className="photo-col">
           <div className="photo-frame">
-            <img src="/photo.png" alt="Marina Prudyus" className="photo" />
+            <img src={`${import.meta.env.BASE_URL}photo.png`} alt="Marina Prudyus" className="photo" />
           </div>
         </div>
       </div>
